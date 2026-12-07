@@ -11,6 +11,7 @@ from random import Random
 # Configuração do teste inicial
 NUM_CLIENTS = 6
 NUM_ROUNDS = 10
+EVALUATION_INTERVAL = 10  # Avalia tamb?m v0 e a vers?o final.
 LOCAL_EPOCHS = 1
 BATCH_SIZE = 32
 SEED = 101
@@ -28,6 +29,7 @@ QUEUE_CAPACITY = 2
 RECOVERY_STEPS = 20
 MAX_RECOVERY_ATTEMPTS = 2
 RECOVERY_LR = 0.01
+RECOVERY_MOMENTUM = 0.0
 PROXIMAL_MU = 0.5
 RECENT_WINDOW = 1
 
@@ -74,7 +76,7 @@ def scenario(label=None, **overrides):
         raise ValueError("Quantidade de clientes ou percentual inválido.")
     slow_count = int((Decimal(str(percentage)) * count / 100).quantize(Decimal(1), rounding=ROUND_HALF_UP))
     for key in ("NUM_ROUNDS", "LOCAL_EPOCHS", "BATCH_SIZE", "RECOVERY_STEPS", "MAX_RECOVERY_ATTEMPTS",
-                "RAY_CPUS", "PROGRESS_TIMEOUT"):
+                "RAY_CPUS", "PROGRESS_TIMEOUT", "EVALUATION_INTERVAL"):
         if type(cfg[key]) is not int or cfg[key] < 1:
             raise ValueError(f"{key} deve ser inteiro positivo.")
     for key in ("SEED", "QUEUE_CAPACITY", "MAX_STALENESS", "RECENT_WINDOW", "MAX_BATCHES", "NUM_HELPERS"):
@@ -88,7 +90,7 @@ def scenario(label=None, **overrides):
         raise ValueError("Use distribuição IID ou Non-IID e um alfa finito positivo.")
     if not 0 < cfg["MIN_LR"] <= cfg["INITIAL_LR"] <= cfg["MAX_LR"] < float("inf"):
         raise ValueError("Limites de taxa de aprendizado inválidos.")
-    if not 0 < cfg["LEARNING_RATE"] < float("inf") or not 0 <= cfg["MOMENTUM"] < 1:
+    if not 0 < cfg["LEARNING_RATE"] < float("inf") or not 0 <= cfg["MOMENTUM"] < 1 or not 0 <= cfg["RECOVERY_MOMENTUM"] < 1:
         raise ValueError("Invalid fixed SGD settings.")
     if not 0 <= cfg["INITIAL_MOMENTUM"] <= cfg["MAX_MOMENTUM"] < 1:
         raise ValueError("Limites de momentum inválidos.")

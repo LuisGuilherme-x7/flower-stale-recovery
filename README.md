@@ -1,4 +1,4 @@
-﻿# Flower Stale Recovery
+# Flower Stale Recovery
 
 O projeto parte do Quickstart PyTorch oficial do Flower. Usa a mesma CNN e o CIFAR-10. O servidor recebe contribuições pela Message API, agrega com FedAvg por número de amostras e encaminha atualizações obsoletas a clientes federados que também atuam como ajudantes.
 
@@ -17,6 +17,50 @@ flowchart LR
     A --> G
     G --> T["Avaliação no teste público"]
 ```
+
+## Vers?o A06B e protocolo recomendado
+
+A A06 comparou o FedAvg s?ncrono e os dois controles semiss?ncronos da semente 202. O s?ncrono foi mais eficiente no teto comum de passos, enquanto os controles semiss?ncronos tiveram acur?cia final mais alta ap?s 400 contribui??es. Nenhum atingiu 40% nesse diagn?stico. [Relat?rio A06](Auditorias/A06/Relatorio.md)
+
+A A06B manteve o FedAvg e o Recent, avaliou o modelo em v0, a cada dez agrega??es e na vers?o final, e continuou registrando desempenho em todas as vers?es. A configura??o **recomendada para confirma??o multissemente** foi validada nos testes T03 e T04.
+
+| Par?metro | Valor |
+|---|---|
+| Clientes, vers?es e quorum | 20 clientes, 100 agrega??es, quorum 4 |
+| Agrega??o | FedAvg convencional ponderado por amostras |
+| Treinamento normal | SGD com learning rate 0,01, momentum 0,9, uma ?poca local, lote 32 |
+| Dados e modelo | CIFAR-10 Non-IID com Dirichlet ? = 0,5 e CNN b?sica do Flower |
+| Avalia??o global | A cada dez agrega??es, incluindo v0 e a ?ltima vers?o |
+| Recupera??o | Momentum 0,0, 20 passos por tentativa, at? duas tentativas |
+| Cen?rio de refer?ncia | 40% de lentos, fator 4, dois ajudantes, duas vagas, quatro CPUs l?gicas Ray |
+| Adapta??o FedQS | Desabilitada |
+
+| Indicador (semente 202) | Descarte | Recupera??o | Impacto da recupera??o |
+|---|---:|---:|---:|
+| Acur?cia final | 42,36% | 48,29% | +5,93 p.p. |
+| Trabalho desperdi?ado | 36.651 passos | 31.920 passos | ?12,91% |
+| Trabalho total | 58.491 passos | 56.890 passos | ?2,74% |
+| Primeira avalia??o observada com 40% | v40, 171,75 s | v30, 118,78 s | ?30,84% no tempo |
+
+O tempo acima se refere ? **primeira avalia??o observada** que atingiu a meta. A passagem entre avalia??es n?o foi medida. A recupera??o tamb?m aumentou comunica??o e MRT nesse contraste. A evid?ncia vem de uma ?nica semente e requer confirma??o multissemente. [Relat?rio A06B](Auditorias/A06B/Relatorio.md) ? [Contrastes](Auditorias/A06B/Dados/Contrastes.csv)
+
+Para reproduzir a configura??o efetiva, execute no CMD:
+
+```cmd
+.venv\Scripts\python.exe reproduzir.py A06B T03 --listar
+.venv\Scripts\python.exe reproduzir.py A06B T03
+.venv\Scripts\python.exe reproduzir.py A06B T04
+```
+
+### Aplicar o protocolo aos estudos de caso
+
+- **EC01** varia a propor??o de lentos em 0%, 20%, 40% e 60%. A lista de ajudantes ? fixa para os cen?rios da mesma semente.
+- **EC02** varia os ajudantes em 1, 2, 4 e 6, mantendo 40% de lentos e duas vagas.
+- **EC03** varia a fila em 0, 2, 4 e 8 vagas, mantendo 40% de lentos e dois ajudantes. Zero vagas permite encaminhamento direto sob as regras existentes.
+
+Os scripts EC preservam seus par?metros de origem. Para uma campanha no protocolo A06B, declare `DATA_DISTRIBUTION = "Non-IID"` e configure `AGGREGATION_SIZE=4`, `MOMENTUM=0.9`, `RECOVERY_MOMENTUM=0.0` e `EVALUATION_INTERVAL=10` na chamada a `scientific()`. Fixe os demais par?metros entre condi??es e varie s? o par?metro do estudo. Os padr?es de teste de `run.py` n?o reproduzem a matriz A06B. Os estudos definitivos ainda n?o foram executados nesta vers?o.
+
+Os resultados brutos ficam no projeto de pesquisa. Este reposit?rio armazena os relat?rios, configura??es, tabelas compactas, figuras selecionadas e uma linha do tempo por auditoria.
 
 ## Executar no CMD
 

@@ -1,0 +1,5 @@
+# Parecer científico A06
+
+**Aprovada com ressalvas.** A A06 verificou o código de aprendizagem e produziu um controle utilizável com a mesma configuração básica. Recomendo manter as configurações da A05 na A07, com avaliação por passos e diversidade de origens, sem estabelecer 40% como resultado garantido.
+
+O síncrono ficou atrás ao consumir 400 contribuições e à frente no teto comum de passos. O custo do trabalho que não chega ao FedAvg explica parte dessa diferença de eficiência. O contraste também combina participação, quorum e cadência de avaliações, e a baixa acurácia final não pode ser atribuída só à arquitetura semissíncrona. Para separar o efeito da regra de sincronização, a comparação adicional mínima seria um controle com o mesmo orçamento de passos e política de seleção das origens entre arquiteturas, registrado com mais de uma semente. Para isolar partições ou SGD seria necessário um contraste adicional que alterasse apenas um desses fatores. Nenhum desses experimentos foi executado.

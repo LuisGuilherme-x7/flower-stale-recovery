@@ -71,6 +71,10 @@ def train(msg: Message, context: Context):
     return Message(RecordDict({"arrays": ArrayRecord(model.state_dict()), "info": ConfigRecord(info)}), reply_to=msg)
 
 
+def recovery_momentum(cfg):
+    return 0.9 if cfg["ENABLE_FEDQS"] else cfg.get("RECOVERY_MOMENTUM", cfg.get("MOMENTUM", 0.9))
+
+
 @app.train("recovery")
 def recover(msg: Message, context: Context):
     torch.set_num_threads(1)
@@ -83,7 +87,7 @@ def recover(msg: Message, context: Context):
     anchor = msg.content["anchor"].to_torch_state_dict()
     steps_requested = cfg["RECOVERY_STEPS"]
     started = monotonic()
-    momentum = 0.9 if cfg["ENABLE_FEDQS"] else cfg.get("MOMENTUM", 0.9)
+    momentum = recovery_momentum(cfg)
     steps, samples, loss = task.train(model, loader, ceil(steps_requested / len(loader)), cfg["RECOVERY_LR"],
                                       momentum, None, max_steps=steps_requested,
                                       anchor=anchor, mu=cfg["PROXIMAL_MU"])

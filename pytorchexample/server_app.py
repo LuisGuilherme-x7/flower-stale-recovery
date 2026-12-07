@@ -258,9 +258,18 @@ class Experiment:
                        idade_ancora=(self.version-item.anchor_version if item.anchor_version is not None else None))
         self.arrays = arrays
         self.version += 1
-        self.evaluate()
+        self.record_version()
         self.formation_start = self.obs.time()
         return True
+
+    def record_version(self):
+        scheduled = self.version == self.cfg["NUM_ROUNDS"] or self.version % self.cfg.get("EVALUATION_INTERVAL", 1) == 0
+        if scheduled:
+            self.evaluate()
+        else:
+            self.obs.global_row(self.version, None, None, len(self.buffer), len(self.pending),
+                                evaluation_seconds=0.0,
+                                helpers_busy=sum(job.update is not None for job in self.pending.values()))
 
     def evaluate(self):
         started = monotonic()
@@ -279,7 +288,7 @@ class Experiment:
         # Exclui a abertura inicial do conjunto público da janela de operação.
         task.global_test()
         self.obs.start = monotonic()
-        self.evaluate()
+        self.record_version()
         progress = self.obs.time()
         self.formation_start = progress
         limit = self.cfg["NUM_ROUNDS"]

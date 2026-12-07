@@ -127,7 +127,12 @@ class Observations:
         drained = [r for r in self.clients if r.get("apos_encerramento")]
         metrics = self.calculate(self.stop, value["agregacao"])
         measured = metrics["passos_normais"] + metrics["passos_recuperacao"]
-        return dict(value, tempo_s=self.stop,
+        if measured != sum(metrics[f"passos_{name}"] for name in ("agregados", "desperdicados", "falhas", "pendentes")):
+            raise ValueError("Parti??o de custos computacionais inconsistente.")
+        evaluations = [r for r in self.global_rows if r["acuracia"] is not None]
+        evaluation_time = sum(r.get("evaluation_seconds", 0) for r in evaluations)
+        return dict(value, tempo_s=self.stop, avaliacoes=len(evaluations),
+                    avaliacao_total_s=evaluation_time, avaliacao_pct=100*evaluation_time/self.stop,
                     drenagem_s=self.drain_end-self.stop if self.drain_end is not None else None,
                     passos_pos_corte=sum(r["steps"] for r in drained),
                     exemplos_pos_corte=sum(r.get("samples",0) for r in drained),

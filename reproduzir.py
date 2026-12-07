@@ -1,4 +1,4 @@
-﻿"""Executa uma configuração efetiva de A04 ou A05 sem acessar outros projetos."""
+"""Executa uma configuração efetiva de A04 ou A05 sem acessar outros projetos."""
 import argparse
 import json
 
@@ -7,7 +7,7 @@ from run import ROOT, execute_study
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("auditoria", choices=("A04", "A05"))
+    parser.add_argument("auditoria", choices=("A04", "A05", "A06B"))
     parser.add_argument("execucao")
     parser.add_argument("--listar", action="store_true", help="Exibe a configuração sem treinamento")
     args = parser.parse_args()

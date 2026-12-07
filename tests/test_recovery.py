@@ -106,6 +106,23 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual({r.node for r in group}, {11, 22, 44, 55})
         self.assertIn(recovered, group)
 
+    def test_sparse_evaluation_keeps_a_row_for_every_version(self):
+        from pytorchexample import task
+        exp = Experiment(None, scenario(NUM_CLIENTS=3, NUM_HELPERS=1, NUM_ROUNDS=23,
+                                        EVALUATION_INTERVAL=10), PARTITIONS)
+        with patch.object(task, "global_test"), patch.object(task, "evaluate", return_value=(1., 20., [])) as ev:
+            for version in range(24):
+                exp.version = version
+                exp.record_version()
+        self.assertEqual(ev.call_count, 4)
+        self.assertEqual([r["agregacao"] for r in exp.obs.global_rows], list(range(24)))
+        self.assertEqual([r["agregacao"] for r in exp.obs.global_rows if r["acuracia"] is not None], [0, 10, 20, 23])
+
+    def test_recovery_momentum_independent_from_normal(self):
+        from pytorchexample.client_app import recovery_momentum
+        self.assertEqual(recovery_momentum(scenario(MOMENTUM=0.9, RECOVERY_MOMENTUM=0.0)), 0.0)
+        self.assertEqual(recovery_momentum(scenario(MOMENTUM=0.0, RECOVERY_MOMENTUM=0.0)), 0.0)
+
     def test_duplicate_replies_consumed_once(self):
         cfg = scenario(NUM_CLIENTS=3, NUM_HELPERS=1)
         reply = SimpleNamespace(
