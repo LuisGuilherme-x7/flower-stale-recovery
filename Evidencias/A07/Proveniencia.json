@@ -35,7 +35,29 @@
         "origem": "Resultados_A07/FashionMNIST/Execucoes_Compartilhadas/d8551f1093a35aecc476e3b4c40bb173e61a545f54bb9c1f71d9841cff552df4/Execucao_20261208_162753_472763",
         "publicado": "Evidencias/A07/Registros/4aa953c4f4e66f9d"
       }
-    }
+    },
+    "graficos_publicados": [
+      "G01_Acuracia_Final.png",
+      "G02_Ganho_Acuracia.png",
+      "G03_Desperdicio.png",
+      "G04_Reducao_Desperdicio.png",
+      "G05_Trabalho_Total.png",
+      "G06_Descarte.png",
+      "G07_Recuperacoes_Acumuladas.png",
+      "G08_Distancia_Cosseno.png",
+      "G09_MRT.png",
+      "G10_Vazao.png",
+      "Linha_do_Tempo_Ampliada.png",
+      "Linha_do_Tempo_Completa.png",
+      "Selecionados/G02_Ganho_Acuracia.pdf",
+      "Selecionados/G02_Ganho_Acuracia.png",
+      "Selecionados/G03_Desperdicio.pdf",
+      "Selecionados/G03_Desperdicio.png",
+      "Selecionados/G04_Reducao_Desperdicio.pdf",
+      "Selecionados/G04_Reducao_Desperdicio.png",
+      "Selecionados/G07_Recuperacoes_Acumuladas.pdf",
+      "Selecionados/G07_Recuperacoes_Acumuladas.png"
+    ]
   },
   "EC02": {
     "campanha": "Resultados_A07/FashionMNIST/EC02/Execucao_20261208_105332_464459",
@@ -57,7 +79,38 @@
         "origem": "Resultados_A07/FashionMNIST/Execucoes_Compartilhadas/0fee2efa56afcd2315e65b57a062e71268eaeb0f3bce0cb7380de224a9c63565/Execucao_20261208_105332_464459",
         "publicado": "Evidencias/A07/Registros/dfacc11fabe9617c"
       }
-    }
+    },
+    "graficos_publicados": [
+      "Graficos/ACCURACY.png",
+      "Graficos/ACCURACY_TIME.png",
+      "Graficos/ACCURACY_WORK.png",
+      "Graficos/COMPUTATIONAL_WORK.png",
+      "Graficos/DROP.png",
+      "Graficos/EFFECTIVE_RECOVERIES.png",
+      "Graficos/Melhores/ACCURACY.png",
+      "Graficos/Melhores/ACCURACY_WORK.png",
+      "Graficos/Melhores/DROP.png",
+      "Graficos/Melhores/EFFECTIVE_RECOVERIES.png",
+      "Graficos/Melhores/MRT.png",
+      "Graficos/Melhores/WASTED_WORK.png",
+      "Graficos/MRT.png",
+      "Graficos/QUEUE_UTILIZATION.png",
+      "Graficos/QUEUE_WAITING_TIME.png",
+      "Graficos/THROUGHPUT.png",
+      "Graficos/WASTED_WORK.png",
+      "Linhas_do_Tempo/EC02_Ajudantes_1_Seed202/Linha_do_Tempo.png",
+      "Linhas_do_Tempo/EC02_Ajudantes_2_Seed202/Linha_do_Tempo.png",
+      "Linhas_do_Tempo/EC02_Ajudantes_4_Seed202/Linha_do_Tempo.png",
+      "Linhas_do_Tempo/EC02_Ajudantes_6_Seed202/Linha_do_Tempo.png",
+      "Selecionados/EFFECTIVE_RECOVERIES_por_parametro.pdf",
+      "Selecionados/EFFECTIVE_RECOVERIES_por_parametro.png",
+      "Selecionados/MRT_por_parametro.pdf",
+      "Selecionados/MRT_por_parametro.png",
+      "Selecionados/QUEUE_UTILIZATION_por_parametro.pdf",
+      "Selecionados/QUEUE_UTILIZATION_por_parametro.png",
+      "Selecionados/WASTED_WORK_por_parametro.pdf",
+      "Selecionados/WASTED_WORK_por_parametro.png"
+    ]
   },
   "EC03": {
     "campanha": "Resultados_A07/FashionMNIST/EC03/Execucao_20261208_113243_660384",
@@ -79,7 +132,38 @@
         "origem": "Resultados_A07/FashionMNIST/Execucoes_Compartilhadas/618d1410f629000a5101f03cfaa966e6feae52296a86761a9cbd2d8e9b748b6b/Execucao_20261208_113243_660384",
         "publicado": "Evidencias/A07/Registros/8f93ad32b7e24c78"
       }
-    }
+    },
+    "graficos_publicados": [
+      "Graficos/ACCURACY.png",
+      "Graficos/ACCURACY_TIME.png",
+      "Graficos/ACCURACY_WORK.png",
+      "Graficos/COMPUTATIONAL_WORK.png",
+      "Graficos/DROP.png",
+      "Graficos/EFFECTIVE_RECOVERIES.png",
+      "Graficos/melhores/ACCURACY.png",
+      "Graficos/melhores/DROP.png",
+      "Graficos/melhores/EFFECTIVE_RECOVERIES.png",
+      "Graficos/melhores/MRT.png",
+      "Graficos/melhores/QUEUE_WAITING_TIME.png",
+      "Graficos/melhores/WASTED_WORK.png",
+      "Graficos/MRT.png",
+      "Graficos/QUEUE_UTILIZATION.png",
+      "Graficos/QUEUE_WAITING_TIME.png",
+      "Graficos/THROUGHPUT.png",
+      "Graficos/WASTED_WORK.png",
+      "Linhas_do_Tempo/EC03_Fila_0_Seed202/Linha_do_Tempo.png",
+      "Linhas_do_Tempo/EC03_Fila_2_Seed202/Linha_do_Tempo.png",
+      "Linhas_do_Tempo/EC03_Fila_4_Seed202/Linha_do_Tempo.png",
+      "Linhas_do_Tempo/EC03_Fila_8_Seed202/Linha_do_Tempo.png",
+      "Selecionados/DROP_por_parametro.pdf",
+      "Selecionados/DROP_por_parametro.png",
+      "Selecionados/EFFECTIVE_RECOVERIES_por_parametro.pdf",
+      "Selecionados/EFFECTIVE_RECOVERIES_por_parametro.png",
+      "Selecionados/MRT_por_parametro.pdf",
+      "Selecionados/MRT_por_parametro.png",
+      "Selecionados/QUEUE_WAITING_TIME_por_parametro.pdf",
+      "Selecionados/QUEUE_WAITING_TIME_por_parametro.png"
+    ]
   },
   "EC04": {
     "campanha": "Resultados_A07/FashionMNIST/EC04/Execucao_20261208_160044_233731",
@@ -105,6 +189,26 @@
         "origem": "Resultados_A07/FashionMNIST/Execucoes_Compartilhadas/920796718a4da3e799f535779bf725a15af12207764a30fbfafea6b05b353320/Execucao_20261208_160044_233731",
         "publicado": "Evidencias/A07/Registros/d3d5a97c43cc4960"
       }
-    }
+    },
+    "graficos_publicados": [
+      "Comparacao_Descarte/C01_Acuracia.png",
+      "Comparacao_Descarte/C02_Trabalho_Desperdicado.png",
+      "Comparacao_Descarte/C03_Atualizacoes_Descartadas.png",
+      "Graficos/G01_Atualizacoes_Obsoletas.png",
+      "Graficos/G02_Reprocessamentos_Realizados.png",
+      "Graficos/G07_Acuracia.png",
+      "Graficos/G09_Caso_Ampliado.png",
+      "Graficos/Linha_do_Tempo.png",
+      "Linhas_do_Tempo/G09_Caso_Ampliado.png",
+      "Linhas_do_Tempo/Linha_do_Tempo.png",
+      "Selecionados/G03_Recuperacoes_Agregadas.pdf",
+      "Selecionados/G03_Recuperacoes_Agregadas.png",
+      "Selecionados/G04_Distancia_Cosseno.pdf",
+      "Selecionados/G04_Distancia_Cosseno.png",
+      "Selecionados/G06_Trabalho_Desperdicado.pdf",
+      "Selecionados/G06_Trabalho_Desperdicado.png",
+      "Selecionados/G08_Fluxo_da_Recuperacao.pdf",
+      "Selecionados/G08_Fluxo_da_Recuperacao.png"
+    ]
   }
 }
