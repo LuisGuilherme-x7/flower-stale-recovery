@@ -21,7 +21,8 @@ def partition_id(msg: Message, context: Context):
 def loaders(cfg, context, seed):
     partition = context.node_config["partition-id"]
     split = task.local_data(partition, context.node_config["num-partitions"],
-                            cfg["DATA_DISTRIBUTION"], cfg["DIRICHLET_ALPHA"], cfg["SEED"])
+                            cfg["DATA_DISTRIBUTION"], cfg["DIRICHLET_ALPHA"], cfg["SEED"],
+                            cfg.get("DATASET", "CIFAR10"))
     return (DataLoader(split["train"], batch_size=cfg["BATCH_SIZE"], shuffle=True,
                        generator=torch.Generator().manual_seed(seed)),
             DataLoader(split["test"], batch_size=cfg["BATCH_SIZE"]))
@@ -36,7 +37,7 @@ def train(msg: Message, context: Context):
     seed = cfg["SEED"] + 100_003 * partition + sequence["sequence"]
     trainloader, validation = loaders(cfg, context, seed)
     initial = msg.content["arrays"].to_torch_state_dict()
-    model = task.Net()
+    model = task.Net(cfg.get("DATASET", "CIFAR10"))
     model.load_state_dict(initial)
     lr = cfg["INITIAL_LR"] if cfg["ENABLE_FEDQS"] else cfg.get("LEARNING_RATE", cfg["INITIAL_LR"])
     momentum = 0.9 if cfg["ENABLE_FEDQS"] else cfg.get("MOMENTUM", 0.9)
@@ -82,7 +83,7 @@ def recover(msg: Message, context: Context):
     partition = context.node_config["partition-id"]
     # A recuperação tem uma semente e um otimizador locais, sem tocar no Context.state.
     loader, _ = loaders(cfg, context, cfg["SEED"] + 100_003 * partition + cfg["attempt"] + cfg["dispatch_version"])
-    model = task.Net()
+    model = task.Net(cfg.get("DATASET", "CIFAR10"))
     model.load_state_dict(msg.content["arrays"].to_torch_state_dict())
     anchor = msg.content["anchor"].to_torch_state_dict()
     steps_requested = cfg["RECOVERY_STEPS"]

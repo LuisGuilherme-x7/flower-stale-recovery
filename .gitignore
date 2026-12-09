@@ -38,3 +38,11 @@ secrets*
 .aws/
 .vscode/
 .idea/
+Resultados_A07/
+Resultados_FashionMNIST/
+Resultados_Demo_Orientador/
+Graficos_Revisados_A07/
+*.rar
+*.7z
+Backup*/
+Replot_*/

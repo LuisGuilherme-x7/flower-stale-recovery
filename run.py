@@ -7,6 +7,7 @@ from math import isfinite
 import os
 from pathlib import Path
 from random import Random
+from pytorchexample.dataset_config import DATASETS as datasets
 
 # Configuração do teste inicial
 NUM_CLIENTS = 6
@@ -47,6 +48,7 @@ MAX_MOMENTUM = 0.9
 GRADIENT_CLIP = 20.0
 
 # Dados e recursos da simulação
+DATASET = "CIFAR10"  # Alternativa: "FashionMNIST".
 DATA_DISTRIBUTION = "IID"
 DIRICHLET_ALPHA = 0.5
 RAY_CPUS = 4
@@ -70,6 +72,8 @@ ROOT = Path(__file__).resolve().parent
 
 def scenario(label=None, **overrides):
     cfg = dict(DEFAULTS, **overrides)
+    if cfg["DATASET"] not in datasets:
+        raise ValueError("DATASET deve ser CIFAR10 ou FashionMNIST.")
     count = cfg["NUM_CLIENTS"]
     percentage = cfg["SLOW_CLIENT_PERCENTAGE"]
     if not (type(count) is int and 2 <= count and 0 <= percentage <= 100):
@@ -124,13 +128,16 @@ def scientific(**overrides):
     return dict(fixed, **overrides)
 
 
+def configure_data_cache():
+    cache = ROOT / ".cache" / "datasets"
+    os.environ.setdefault("HF_DATASETS_CACHE", str(cache))
+    os.environ.setdefault("HF_HUB_CACHE", str(cache.parent / "hub"))
+
+
 def execute_study(study, scenarios, *, metric_charts=True):
     import sys
 
-    # Cache local existente pode ser usado pelo servidor e pelos processos Ray.
-    cache = ROOT / ".cache" / "datasets"
-    if (cache / "uoft-cs___cifar10").exists():
-        os.environ.setdefault("HF_DATASETS_CACHE", str(cache))
+    configure_data_cache()
     os.environ.setdefault("PYTHONIOENCODING", "utf-8")
     if sys.platform == "win32":
         # Ray 2.55 pode cair ao abrir o log de eventos no Windows.
@@ -179,9 +186,11 @@ def execute_study(study, scenarios, *, metric_charts=True):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dataset", choices=datasets, default=DATASET)
     parser.add_argument("--max-batches", type=int, default=MAX_BATCHES,
                         help="Limite de batches apenas do treino normal no teste.")
     args = parser.parse_args()
-    execute_study("Testes", [scenario(MAX_BATCHES=args.max_batches)])
+    study = "Testes" if args.dataset == "CIFAR10" else "Testes_FashionMNIST"
+    execute_study(study, [scenario(DATASET=args.dataset, MAX_BATCHES=args.max_batches)])
 
 

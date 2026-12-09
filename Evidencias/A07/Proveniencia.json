@@ -1,0 +1,110 @@
+{
+  "EC01": {
+    "campanha": "Resultados_A07/FashionMNIST/EC01/Execucao_20261208_162753_472763",
+    "codigo": "1ae3aa9132b39cb77db5c815afc1440b29ebc70bed825f0b6aff470a7372550d",
+    "registros": {
+      "EC01_Lentos_5pct_Discard_Seed202": {
+        "origem": "Resultados_A07/FashionMNIST/Execucoes_Compartilhadas/a821da14aa270278afd10db8ac4a8facb4fa4a2056fc1a3840ed941244035e9e/Execucao_20261208_162753_472763",
+        "publicado": "Evidencias/A07/Registros/60dea21b2f14965c"
+      },
+      "EC01_Lentos_5pct_Recover_Seed202": {
+        "origem": "Resultados_A07/FashionMNIST/Execucoes_Compartilhadas/9fd13e1c02867645bd6332029d4f79e463401dfe55d08779f5cfbc0a35c3ad0a/Execucao_20261208_162753_472763",
+        "publicado": "Evidencias/A07/Registros/c1338905142d0569"
+      },
+      "EC01_Lentos_25pct_Discard_Seed202": {
+        "origem": "Resultados_A07/FashionMNIST/Execucoes_Compartilhadas/296519bc61f822c21c9242ba3e93868e3b559b7e0a40e24ac7fd7c8b92439220/Execucao_20261208_162753_472763",
+        "publicado": "Evidencias/A07/Registros/d9c05600ad277f78"
+      },
+      "EC01_Lentos_25pct_Recover_Seed202": {
+        "origem": "Resultados_A07/FashionMNIST/Execucoes_Compartilhadas/b1cf7b7100bcf4e8360e8d5b769427489397bcd398483538767da4322c06c564/Execucao_20261208_162753_472763",
+        "publicado": "Evidencias/A07/Registros/a73ec6743514c6e1"
+      },
+      "EC01_Lentos_45pct_Discard_Seed202": {
+        "origem": "Resultados_A07/FashionMNIST/Execucoes_Compartilhadas/86fc553e03ced52a3ccc9b84e414dcaab4f8a8f8b3bb0edaf415ec8f8f52ae65/Execucao_20261208_162753_472763",
+        "publicado": "Evidencias/A07/Registros/19b6d80e9b3525bf"
+      },
+      "EC01_Lentos_45pct_Recover_Seed202": {
+        "origem": "Resultados_A07/FashionMNIST/Execucoes_Compartilhadas/2027965e0419507e58e5549ad3e3c4b13784fc1fe8c4475d8826856580b71389/Execucao_20261208_162753_472763",
+        "publicado": "Evidencias/A07/Registros/0c2979756b3274e7"
+      },
+      "EC01_Lentos_65pct_Discard_Seed202": {
+        "origem": "Resultados_A07/FashionMNIST/Execucoes_Compartilhadas/058fcb3a0deddac19e035d5bbbb547240d5b7ef1cb09ef130655679673b77981/Execucao_20261208_162753_472763",
+        "publicado": "Evidencias/A07/Registros/32e6646d945cb9d3"
+      },
+      "EC01_Lentos_65pct_Recover_Seed202": {
+        "origem": "Resultados_A07/FashionMNIST/Execucoes_Compartilhadas/d8551f1093a35aecc476e3b4c40bb173e61a545f54bb9c1f71d9841cff552df4/Execucao_20261208_162753_472763",
+        "publicado": "Evidencias/A07/Registros/4aa953c4f4e66f9d"
+      }
+    }
+  },
+  "EC02": {
+    "campanha": "Resultados_A07/FashionMNIST/EC02/Execucao_20261208_105332_464459",
+    "codigo": "1ae3aa9132b39cb77db5c815afc1440b29ebc70bed825f0b6aff470a7372550d",
+    "registros": {
+      "EC02_Ajudantes_1_Seed202": {
+        "origem": "Resultados_A07/FashionMNIST/Execucoes_Compartilhadas/15056433e93abf775ec33b529f62bec41ea6e0b9572291e2a46d7bf979fcb079/Execucao_20261208_105332_464459",
+        "publicado": "Evidencias/A07/Registros/605770eadd67387b"
+      },
+      "EC02_Ajudantes_2_Seed202": {
+        "origem": "Resultados_A07/FashionMNIST/Execucoes_Compartilhadas/98094dc176ca4121a60bfd8a1864d9ca1b2cfe50f8e7ba8b6bf405d7c83b74d9/Execucao_20261208_105332_464459",
+        "publicado": "Evidencias/A07/Registros/faffaa40b682e624"
+      },
+      "EC02_Ajudantes_4_Seed202": {
+        "origem": "Resultados_A07/FashionMNIST/Execucoes_Compartilhadas/bbbe8a754327a7bad919cc70d1258cf591573430c8da1dfc1e4edb4f7c7e01b5/Execucao_20261208_105332_464459",
+        "publicado": "Evidencias/A07/Registros/c0064abe614ec348"
+      },
+      "EC02_Ajudantes_6_Seed202": {
+        "origem": "Resultados_A07/FashionMNIST/Execucoes_Compartilhadas/0fee2efa56afcd2315e65b57a062e71268eaeb0f3bce0cb7380de224a9c63565/Execucao_20261208_105332_464459",
+        "publicado": "Evidencias/A07/Registros/dfacc11fabe9617c"
+      }
+    }
+  },
+  "EC03": {
+    "campanha": "Resultados_A07/FashionMNIST/EC03/Execucao_20261208_113243_660384",
+    "codigo": "1ae3aa9132b39cb77db5c815afc1440b29ebc70bed825f0b6aff470a7372550d",
+    "registros": {
+      "EC03_Fila_0_Seed202": {
+        "origem": "Resultados_A07/FashionMNIST/Execucoes_Compartilhadas/b0337f75fdf23ff6f5b6734059ddb7602057f4bf9bd1b70f0150f9e97943d8f0/Execucao_20261208_113243_660384",
+        "publicado": "Evidencias/A07/Registros/a02b39474d99f295"
+      },
+      "EC03_Fila_2_Seed202": {
+        "origem": "Resultados_A07/FashionMNIST/Execucoes_Compartilhadas/d54676fa0b1177853114bead58e2b8cfba4d1f600296a0bf90829cca94ebb1ff/Execucao_20261208_092843_338362_Teste_Comparativo_Lentos_40pct_Recover_Seed202",
+        "publicado": "Evidencias/A07/Registros/44ec1245d6604874"
+      },
+      "EC03_Fila_4_Seed202": {
+        "origem": "Resultados_A07/FashionMNIST/Execucoes_Compartilhadas/b7190584c3a14481190f62238bb670859eafd53b4378a06fe83a1052ac606a64/Execucao_20261208_113243_660384",
+        "publicado": "Evidencias/A07/Registros/d317ad99d8fa374c"
+      },
+      "EC03_Fila_8_Seed202": {
+        "origem": "Resultados_A07/FashionMNIST/Execucoes_Compartilhadas/618d1410f629000a5101f03cfaa966e6feae52296a86761a9cbd2d8e9b748b6b/Execucao_20261208_113243_660384",
+        "publicado": "Evidencias/A07/Registros/8f93ad32b7e24c78"
+      }
+    }
+  },
+  "EC04": {
+    "campanha": "Resultados_A07/FashionMNIST/EC04/Execucao_20261208_160044_233731",
+    "codigo": "1ae3aa9132b39cb77db5c815afc1440b29ebc70bed825f0b6aff470a7372550d",
+    "registros": {
+      "EC04_Ajudantes_1_Seed202": {
+        "origem": "Resultados_A07/FashionMNIST/Execucoes_Compartilhadas/15056433e93abf775ec33b529f62bec41ea6e0b9572291e2a46d7bf979fcb079/Execucao_20261208_105332_464459",
+        "publicado": "Evidencias/A07/Registros/605770eadd67387b"
+      },
+      "EC04_Ajudantes_2_Seed202": {
+        "origem": "Resultados_A07/FashionMNIST/Execucoes_Compartilhadas/98094dc176ca4121a60bfd8a1864d9ca1b2cfe50f8e7ba8b6bf405d7c83b74d9/Execucao_20261208_105332_464459",
+        "publicado": "Evidencias/A07/Registros/faffaa40b682e624"
+      },
+      "EC04_Ajudantes_4_Seed202": {
+        "origem": "Resultados_A07/FashionMNIST/Execucoes_Compartilhadas/bbbe8a754327a7bad919cc70d1258cf591573430c8da1dfc1e4edb4f7c7e01b5/Execucao_20261208_105332_464459",
+        "publicado": "Evidencias/A07/Registros/c0064abe614ec348"
+      },
+      "EC04_Ajudantes_6_Seed202": {
+        "origem": "Resultados_A07/FashionMNIST/Execucoes_Compartilhadas/0fee2efa56afcd2315e65b57a062e71268eaeb0f3bce0cb7380de224a9c63565/Execucao_20261208_105332_464459",
+        "publicado": "Evidencias/A07/Registros/dfacc11fabe9617c"
+      },
+      "EC04_Ajudantes_4_Seed202_Discard": {
+        "origem": "Resultados_A07/FashionMNIST/Execucoes_Compartilhadas/920796718a4da3e799f535779bf725a15af12207764a30fbfafea6b05b353320/Execucao_20261208_160044_233731",
+        "publicado": "Evidencias/A07/Registros/d3d5a97c43cc4960"
+      }
+    }
+  }
+}

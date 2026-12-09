@@ -68,7 +68,7 @@ def plot(output, curves, enabled):
                       loc="upper center", bbox_to_anchor=(0.5, -0.15), ncols=2)
         fig.savefig(output / f"{filename}.png", dpi=300, facecolor="white")
         plt.close(fig)
-def timeline(output, cfg, obs):
+def timeline(output, cfg, obs, *, show_discards=False):
     """Intervalos observados dos despachos até a coleta ou o corte."""
     from matplotlib.lines import Line2D
 
@@ -83,6 +83,8 @@ def timeline(output, cfg, obs):
     versions = set()
     for row in obs.events:
         action, time = row["evento"], row["tempo_s"]
+        if show_discards and action == "descarte":
+            ax.plot(time, row["origem"]+.2, marker="x", color="#a61b33", ls="none", ms=4)
         if action == "agregada":
             version = row["versao_resultante"]
             if version not in versions:
@@ -111,6 +113,8 @@ def timeline(output, cfg, obs):
     handles += [Line2D([], [], ls="none", marker="D", color="#087b5a", label="Recuperação agregada"),
                 Line2D([], [], ls="none", marker="x", color="#646c78", label="Falha técnica"),
                 Line2D([], [], ls="--", color="#414b55", label="Fim da janela")]
+    if show_discards:
+        handles.append(Line2D([], [], ls="none", marker="x", color="#a61b33", label="Descarte definitivo"))
     ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(.5,-.13), ncols=3)
     output.mkdir(parents=True, exist_ok=True)
     fig.savefig(output / "Linha_do_Tempo.png", dpi=300, facecolor="white")

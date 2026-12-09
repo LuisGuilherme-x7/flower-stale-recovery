@@ -1,4 +1,4 @@
-﻿import unittest
+import unittest
 from types import SimpleNamespace
 
 import torch
@@ -73,12 +73,19 @@ class FedQSTests(unittest.TestCase):
 
     def test_study_configurations(self):
         a, b, c = (module.scenarios() for module in (EC01, EC02, EC03))
-        self.assertEqual([s["SLOW_CLIENT_PERCENTAGE"] for s in a], [0, 20, 40, 60])
-        self.assertEqual(len({tuple(s["HELPER_PARTITIONS"]) for s in a}), 1)
-        self.assertEqual([s["NUM_HELPERS"] for s in b], [1, 2, 4, 6])
-        self.assertEqual([s["QUEUE_CAPACITY"] for s in c], [0, 2, 4, 8])
-        for cfg in a + b + c:
-            self.assertEqual((cfg["NUM_CLIENTS"], cfg["NUM_ROUNDS"], cfg["MAX_BATCHES"]), (20, 100, 0))
+        self.assertEqual([len(a),len(b),len(c)], [8,4,4])
+        self.assertEqual({s["value"] for s in a}, set(EC01.SLOW_CLIENT_PERCENTAGES))
+        self.assertEqual({s["value"] for s in b}, {1,2,4,6})
+        self.assertEqual({s["value"] for s in c}, {0,2,4,8})
+        for seed in EC01.SEEDS:
+            ec1=[s["cfg"] for s in a if s["cfg"]["SEED"]==seed and s["policy"]=="Recover"]
+            self.assertEqual(len({tuple(s["HELPER_PARTITIONS"]) for s in ec1}),1)
+            self.assertTrue(all(set(x["SLOW_PARTITIONS"]) <= set(y["SLOW_PARTITIONS"]) for x,y in zip(ec1,ec1[1:])))
+            ec2=[s["cfg"] for s in b if s["cfg"]["SEED"]==seed]
+            self.assertTrue(all(set(x["HELPER_PARTITIONS"]) <= set(y["HELPER_PARTITIONS"]) for x,y in zip(ec2,ec2[1:])))
+        for cfg in [s["cfg"] for s in a+b+c]:
+            self.assertEqual((cfg["AGGREGATION_SIZE"],cfg["EVALUATION_INTERVAL"],cfg["MOMENTUM"]), (4,10,0.9))
+            self.assertEqual((cfg["NUM_CLIENTS"], cfg["NUM_ROUNDS"], cfg["MAX_BATCHES"]), (20, 50, 0))
             self.assertFalse(set(cfg["SLOW_PARTITIONS"]) & set(cfg["HELPER_PARTITIONS"]))
         self.assertEqual(len(scenario()["SLOW_PARTITIONS"]), 2)
         with self.assertRaises(ValueError):

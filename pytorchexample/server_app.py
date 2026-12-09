@@ -71,7 +71,8 @@ class Experiment:
         self.fifo_blocked = False
         self.formation_start = 0.0
         self.version = 0
-        self.model = task.Net()
+        self.dataset = cfg.get("DATASET", "CIFAR10")
+        self.model = task.Net(self.dataset)
         self.arrays = ArrayRecord(self.model.state_dict())
         self.obs = Observations(cfg["label"], self.queue.capacity)
         self.client_config = {key: value for key, value in cfg.items()
@@ -273,7 +274,7 @@ class Experiment:
 
     def evaluate(self):
         started = monotonic()
-        loss, accuracy, _ = task.evaluate(self.model, task.global_test())
+        loss, accuracy, _ = task.evaluate(self.model, task.global_test(self.dataset))
         if not isfinite(loss) or not isfinite(accuracy):
             raise ArithmeticError("Avaliação global não finita.")
         self.obs.global_row(self.version, accuracy, loss, len(self.buffer), len(self.pending),
@@ -286,7 +287,7 @@ class Experiment:
 
     def run(self):
         # Exclui a abertura inicial do conjunto público da janela de operação.
-        task.global_test()
+        task.global_test(self.dataset)
         self.obs.start = monotonic()
         self.record_version()
         progress = self.obs.time()

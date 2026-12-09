@@ -1,5 +1,6 @@
 ﻿"""CNN e transformações do Quickstart PyTorch para CIFAR-10."""
 from functools import lru_cache
+from functools import partial
 
 import torch
 import torch.nn as nn
@@ -9,57 +10,66 @@ from flwr_datasets import FederatedDataset
 from flwr_datasets.partitioner import DirichletPartitioner, IidPartitioner
 from torch.utils.data import DataLoader
 from torchvision.transforms import Compose, Normalize, ToTensor
+from pytorchexample.dataset_config import DATASETS, model_details
 
 
 class Net(nn.Module):
-    def __init__(self):
+    def __init__(self, dataset="CIFAR10"):
         super().__init__()
-        self.conv1 = nn.Conv2d(3, 6, 5)
+        details = model_details(dataset)
+        self.conv1 = nn.Conv2d(details["entrada"][0], 6, 5)
         self.pool = nn.MaxPool2d(2, 2)
         self.conv2 = nn.Conv2d(6, 16, 5)
-        self.fc1 = nn.Linear(16 * 5 * 5, 120)
+        self.fc1 = nn.Linear(details["entrada_fc1"], 120)
         self.fc2 = nn.Linear(120, 84)
         self.fc3 = nn.Linear(84, 10)
 
     def forward(self, x):
         x = self.pool(F.relu(self.conv1(x)))
         x = self.pool(F.relu(self.conv2(x)))
-        x = x.view(-1, 16 * 5 * 5)
+        x = x.flatten(1)
         x = F.relu(self.fc1(x))
         x = F.relu(self.fc2(x))
         return self.fc3(x)
 
 
-transforms = Compose([ToTensor(), Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
+@lru_cache(maxsize=2)
+def transforms_for(dataset):
+    channels = DATASETS[dataset][2]
+    return Compose([ToTensor(), Normalize((0.5,) * channels, (0.5,) * channels)])
 
 
-def apply_transforms(batch):
-    batch["img"] = [transforms(img) for img in batch["img"]]
+def apply_transforms(batch, dataset="CIFAR10"):
+    column = DATASETS[dataset][1]
+    transform = transforms_for(dataset)
+    batch["img"] = [transform(img) for img in batch[column]]
+    if column != "img":
+        del batch[column]
     return batch
 
 
 @lru_cache(maxsize=2)
-def federated_data(count, distribution, alpha, seed):
+def federated_data(count, distribution, alpha, seed, dataset="CIFAR10"):
     # Cada processo gera seus próprios índices derivados. O cache do CIFAR-10 é reaproveitado.
     disable_caching()
     if distribution == "IID":
         partitioner = IidPartitioner(count)
     else:
         partitioner = DirichletPartitioner(count, "label", alpha, seed=seed)
-    return FederatedDataset(dataset="uoft-cs/cifar10", seed=seed, partitioners={"train": partitioner})
+    return FederatedDataset(dataset=DATASETS[dataset][0], seed=seed, partitioners={"train": partitioner})
 
 
 @lru_cache(maxsize=128)
-def local_data(partition, count, distribution, alpha, seed):
-    dataset = federated_data(count, distribution, alpha, seed)
-    split = dataset.load_partition(partition).train_test_split(test_size=0.2, seed=seed)
-    return split.with_transform(apply_transforms)
+def local_data(partition, count, distribution, alpha, seed, dataset="CIFAR10"):
+    federated = federated_data(count, distribution, alpha, seed, dataset)
+    split = federated.load_partition(partition).train_test_split(test_size=0.2, seed=seed)
+    return split.with_transform(partial(apply_transforms, dataset=dataset))
 
 
-@lru_cache(maxsize=1)
-def global_test():
-    dataset = load_dataset("uoft-cs/cifar10", split="test").with_transform(apply_transforms)
-    return DataLoader(dataset, batch_size=128)
+@lru_cache(maxsize=2)
+def global_test(dataset="CIFAR10"):
+    test = load_dataset(DATASETS[dataset][0], split="test")
+    return DataLoader(test.with_transform(partial(apply_transforms, dataset=dataset)), batch_size=128)
 
 
 def train(model, loader, epochs, lr, momentum, clip, *, max_steps=0, anchor=None, mu=0.0):

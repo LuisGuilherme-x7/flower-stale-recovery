@@ -1,0 +1,6 @@
+﻿cenario,politica,semente,ajudantes,origem,obsoletas,encaminhadas,envios,realizadas,avaliaveis,aproximaram,aprovadas,agregadas,descarte_confirmado,falhas_definitivas,pendentes_recebidas,pendentes_encaminhadas,passos_recuperacao,desperdicio,acuracia
+EC04_Ajudantes_1_Seed202,Recover,202,1,EC02_Ajudantes_1_Seed202,246,16,28,27,27,26,4,3,240,10,3,3,540,20945,73.83
+EC04_Ajudantes_2_Seed202,Recover,202,2,EC02_Ajudantes_2_Seed202,232,32,56,54,54,54,13,13,215,16,4,3,1080,18636,78.48
+EC04_Ajudantes_4_Seed202,Recover,202,4,EC02_Ajudantes_4_Seed202,202,64,112,108,108,107,25,24,172,36,6,4,2160,16295,82.12
+EC04_Ajudantes_4_Seed202_Discard,Discard,202,4,EC04_Ajudantes_4_Seed202_Discard,260,0,0,0,0,0,0,0,260,0,0,0,0,22131,77.63
+EC04_Ajudantes_6_Seed202,Recover,202,6,EC02_Ajudantes_6_Seed202,184,90,153,147,147,147,36,36,142,48,6,6,2940,14330,81.37
